@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Virada para o Emagrecimento</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #000;
+      color: #fff;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(to right, #000, #111);
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #FFD700;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #ccc;
+      max-width: 800px;
+      margin: 0 auto 25px;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      font-size: 1rem;
+      color: #FFD700;
+      margin-bottom: 30px;
+    }
+    .badges span {
+      background: rgba(255, 215, 0, 0.15);
+      padding: 8px 15px;
+      border-radius: 30px;
+      border: 1px solid #FFD700;
+    }
+    .whatsapp-btn {
+      display: inline-block;
+      background-color: #25D366;
+      color: #fff;
+      font-weight: 600;
+      padding: 15px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      margin: 15px 0;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+      transition: all 0.3s;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-3px);
+      background-color: #128C7E;
+    }
+    section {
+      padding: 60px 20px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #FFD700;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .benefits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+    .benefit-card {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 25px;
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .benefit-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(255, 215, 0, 0.15);
+    }
+    .benefit-card h3 {
+      color: #FFD700;
+      margin: 15px 0;
+      font-size: 1.5rem;
+    }
+    .benefit-card p {
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+    .solutions {
+      background: #0a0a0a;
+    }
+    .solution-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .solution-item {
+      background: #111;
+      padding: 25px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 450px;
+      border: 1px solid #333;
+    }
+    .solution-item h3 {
+      color: #FFD700;
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+    }
+    .solution-item ul {
+      color: #ccc;
+      margin: 15px 0;
+      text-align: left;
+    }
+    .solution-item ul li {
+      margin: 10px 0;
+      list-style: none;
+      position: relative;
+      padding-left: 25px;
+    }
+    .solution-item ul li:before {
+      content: "✓";
+      color: #FFD700;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    .testimonials {
+      text-align: center;
+    }
+    .testimonial {
+      background: #111;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 800px;
+      border-radius: 12px;
+      border: 1px solid #333;
+      font-style: italic;
+      color: #ddd;
+    }
+    .testimonial strong {
+      color: #FFD700;
+      display: block;
+      margin-top: 10px;
+    }
+    .cta {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(to bottom, #000, #111);
+    }
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #FFD700;
+      margin-bottom: 20px;
+    }
+    .cta p {
+      font-size: 1.2rem;
+      color: #ccc;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+    .price {
+      font-size: 2.5rem;
+      color: #FFD700;
+      font-weight: 700;
+      margin: 20px 0;
+    }
+    .pix-info {
+      background: #111;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      margin: 30px auto;
+      border: 1px solid #333;
+    }
+    .pix-info p {
+      font-size: 1.1rem;
+      color: #ccc;
+    }
+    .pix-code {
+      background: #000;
+      color: #FFD700;
+      font-family: monospace;
+      font-size: 1.2rem;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 15px auto;
+      border: 2px dashed #FFD700;
+      word-break: break-all;
+    }
+    .access-warning {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #ccc;
+      max-width: 700px;
+      margin: 30px auto;
+      line-height: 1.6;
+    }
+    .access-btn {
+      display: inline-block;
+      background-color: #FFD700;
+      color: #000;
+      font-weight: 600;
+      padding: 15px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      margin: 20px 0;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      transition: all 0.3s;
+    }
+    .access-btn:hover {
+      transform: translateY(-3px);
+      background-color: #ffcc00;
+    }
+    .guarantee {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(255, 215, 0, 0.1);
+      border-top: 1px solid #333;
+      color: #ccc;
+    }
+    .guarantee strong {
+      color: #FFD700;
+    }
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+    .security-info {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 25px;
+      margin: 40px auto;
+      max-width: 800px;
+      color: #ccc;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    .security-info strong {
+      color: #FFD700;
+    }
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .price {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>A Virada para o Emagrecimento</h1>
+      <p>Transforme Seu Corpo, Sua Saúde e Sua Vida — Sem Dietas Malucas</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Por Que Milhares de Pessoas Estão Dando a Virada?</h2>
+      <div class="benefits">
+        <div class="benefit-card">
+          <h3>Resultados Comprovados</h3>
+          <p>Mais de 5.000 pessoas já emagreceram com nosso método. Perda média de 8 a 15kg em 12 semanas.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Plano Personalizado</h3>
+          <p>Adaptado ao seu metabolismo, rotina e preferências alimentares.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Suporte 24/7 no WhatsApp</h3>
+          <p>Tire dúvidas em tempo real: <a href="https://wa.me/65999104587" style="color:#FFD700">65 99910-4587</a></p>
+        </div>
+        <div class="benefit-card">
+          <h3>Conteúdo Premium</h3>
+          <p>Inclui cursos completos de Mayra Cardi e Italo Marsili, com +400h de conteúdo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="solutions">
+    <div class="container">
+      <h2 class="section-title">O Que Você Vai Receber</h2>
+      <div class="solution-list">
+        <div class="solution-item">
+          <h3>💪 Módulo 1: Desafio Seca 21 Dias - Mayra Cardi</h3>
+          <ul>
+            <li><strong>Tamanho:</strong> 4.4 GB</li>
+            <li><strong>Duração:</strong> 10 horas</li>
+            <li>Treinos + plano nutricional + desafio prático</li>
+          </ul>
+        </div>
+        <div class="solution-item">
+          <h3>🎓 Módulo 2: Pacote Completo Italo Marsili</h3>
+          <ul>
+            <li><strong>Tamanho:</strong> 276.5 GB</li>
+            <li><strong>Duração:</strong> 412 horas</li>
+            <li>Coaching, mindset, emagrecimento e transformação</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefícios de Segurança e Credibilidade -->
+  <section>
+    <div class="container">
+      <div class="security-info">
+        <strong>🔒 Seu Acesso é Seguro e Exclusivo</strong><br>
+        Este programa é destinado apenas a pessoas comprometidas com a transformação. Após o pagamento, você receberá acesso direto e personalizado. Todos os dados são tratados com confidencialidade e respeito à sua privacidade.
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="section-title">Histórias Reais de Quem Deu a Virada</h2>
+      <div class="testimonial">
+        "Perdi 12kg em 3 meses sem passar fome. Finalmente entendi o que meu corpo precisava. O suporte foi essencial!"
+        <strong>— Camila R., 38 anos</strong>
+      </div>
+      <div class="testimonial">
+        "Minha energia mudou completamente. Recomendo demais!"
+        <strong>— Roberto M., 42 anos</strong>
+      </div>
+      <div class="testimonial">
+        "Já tinha desistido. Em 90 dias minha vida mudou."
+        <strong>— Ana L., 51 anos</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Pronto Para Dar a Sua Virada?</h2>
+      <p>Não espere mais. Você merece se sentir leve, confiante e cheio de energia.</p>
+      <div class="price">Apenas R$ 18,90</div>
+      <a href="https://wa.me/65999104587" class="whatsapp-btn" target="_blank">FALAR COM SUPORTE AGORA</a>
+      <div class="pix-info">
+        <p><strong>Pagamento via Pix:</strong></p>
+        <div class="pix-code">ed68592e-f66b-4154-8a1d-c1044bc054a0</div>
+        <p>Após o pagamento, envie o comprovante pelo WhatsApp para confirmar seu acesso.</p>
+      </div>
+
+      <!-- Aviso e Botão de Acesso -->
+      <div class="access-warning">
+        <p><strong>⚠️ Importante:</strong> O acesso à Área de Membros <strong>só será liberado após a confirmação do pagamento</strong> pelo suporte. Após enviar o comprovante, você receberá instruções de acesso em até 10 minutos.</p>
+      </div>
+
+      <a href="login.html" class="access-btn">Acessar Área de Membros</a>
+
+      <div class="guarantee">
+        <p><strong>Compromisso de Qualidade:</strong> Nosso conteúdo é atualizado constantemente para garantir que você tenha acesso às melhores estratégias de emagrecimento e transformação de hábitos.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 A Virada para o Emagrecimento. Todos os direitos reservados.</p>
+      <p>Este site não é afiliado ao Facebook, Google ou Instagram.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
